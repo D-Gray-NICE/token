@@ -1,0 +1,18 @@
+openapi: 3.0.3
+
+info:
+  title: NICE Token API
+  version: 1.0.0
+
+paths:
+  /auth/login:
+    $ref: "./paths/auth.yaml#/login"
+
+components:
+  schemas:
+    LoginRequest:
+      $ref: "./schemas/auth.yaml#/LoginRequest"
+    AuthUser:
+      $ref: "./schemas/auth.yaml#/AuthUser"
+    AuthError:
+      $ref: "./schemas/auth.yaml#/AuthError"

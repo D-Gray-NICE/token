@@ -1,0 +1,37 @@
+LoginRequest:
+  type: object
+  required:
+    - username
+    - password
+  properties:
+    username:
+      type: string
+      example: admin
+    password:
+      type: string
+      example: admin
+
+AuthUser:
+  type: object
+  required:
+    - access_token
+    - refresh_token
+    - role
+    - username
+  properties:
+    access_token:
+      type: string
+    refresh_token:
+      type: string
+    role:
+      type: string
+    username:
+      type: string
+
+AuthError:
+  type: object
+  required:
+    - message
+  properties:
+    message:
+      type: string
