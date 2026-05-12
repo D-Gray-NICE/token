@@ -5,10 +5,10 @@
 The NICE Token Application is a monorepo containing:
 
 - **Frontend:** React + TypeScript
-- **Backend:** Python + Flask
+- **Backend:** Go
 - **Automation:** Python + Robot Framework
 
-This repository is designed for scalability, maintainability, and clear separation of concerns.
+This repository is designed for scalability, maintainability, and clear separation of concerns using a contract-first architecture powered by OpenAPI.
 
 ---
 
@@ -17,23 +17,30 @@ This repository is designed for scalability, maintainability, and clear separati
 ```text
 token/
   apps/
-    web/              # Website frontend (React + TypeScript)
-    api/              # Backend API (Python + Flask)
-    robot-runner/     # Service for running robot automation jobs
+    web/                    # Website frontend (React + TypeScript)
+
+    api/                    # Backend API (Go)
+      cmd/                  # Application entrypoints
+      internal/             # Internal application logic
+      generated/
+        openapi/            # Generated Go types/server interfaces from OpenAPI
+
+    robot-runner/           # Service for running robot automation jobs
 
   tests/
-    api/              # Automated backend API tests
-    ui/               # Automated frontend UI tests
-    e2e/              # Full app workflow tests
+    api/                    # Automated backend API tests
+    ui/                     # Automated frontend UI tests
+    e2e/                    # Full app workflow tests
 
   packages/
-    shared-types/     # Shared TypeScript type definitions
-    shared-utils/     # Shared utility functions
-    test-utils/       # Shared testing utilities
+    api-contract/           # OpenAPI specification source of truth
+    api-types/              # Generated TypeScript types from OpenAPI
 
   infra/
-    docker/           # Docker configurations
-    ci/               # Continuous Integration scripts/configs
+    docker/                 # Docker configurations
+    ci/                     # Continuous Integration scripts/configs
+
+  docs/                     # Project documentation
 
   README.md
 ```
@@ -45,23 +52,39 @@ token/
 ### Prerequisites
 
 - Node.js (v18+)
+- Go (v1.22+)
 - Python (v3.10+)
 - Docker
 
-### Installation
+---
+
+## 📦 Installation
 
 ```bash
 # Clone the repository
 git clone https://github.com/D-Gray-NICE/token.git
 
 cd token
+```
 
-# Install frontend dependencies
+### Frontend Setup
+
+```bash
 cd apps/web
 npm install
+```
 
-# Install backend dependencies
-cd ../api
+### Backend Setup
+
+```bash
+cd apps/api
+go mod tidy
+```
+
+### Robot Runner Setup
+
+```bash
+cd apps/robot-runner
 pip install -r requirements.txt
 ```
 
@@ -69,42 +92,94 @@ pip install -r requirements.txt
 
 ## ▶️ Running Locally
 
+### Start Frontend
+
 ```bash
-# Start frontend
 cd apps/web
-npm start
+npm run dev
+```
 
-# Start backend
-cd ../api
-flask run
+### Start Backend
 
-# Run automation jobs
-cd ../robot-runner
+```bash
+cd apps/api
+go run ./cmd
+```
+
+### Run Robot Automation Service
+
+```bash
+cd apps/robot-runner
 python runner.py
+```
+
+---
+
+## 🔄 OpenAPI Type Generation
+
+The repository uses a contract-first architecture.
+
+The OpenAPI specification located in:
+
+```text
+packages/api-contract/openapi.yaml
+```
+
+is used to generate:
+
+- Backend Go models/interfaces
+- Frontend TypeScript types
+
+### Generate Go Types
+
+```bash
+oapi-codegen -generate types,chi-server \
+  -package openapi \
+  packages/api-contract/openapi.yaml \
+  > apps/api/generated/openapi/server.gen.go
+```
+
+### Generate TypeScript Types
+
+```bash
+openapi-typescript \
+  packages/api-contract/openapi.yaml \
+  --output packages/api-types/src/generated/types.ts
 ```
 
 ---
 
 ## 🧪 Testing
 
+### Backend API Tests
+
 ```bash
-# API tests
 pytest tests/api
+```
 
-# UI tests
+### Frontend UI Tests
+
+```bash
 npm run test --prefix tests/ui
+```
 
-# E2E tests
+### End-to-End Tests
+
+```bash
 robot tests/e2e
 ```
 
 ---
 
-## 📦 Shared Packages
+## 📦 Packages
 
-- **api-contracts:** API contract definitions via OpenAPI schemas used to generate frontend TypeScript types and backend Go models
-- **shared-utils:** Utility functions shared across frontend and backend
-- **test-utils:** Helpers for writing tests
+### `packages/api-contract`
+
+Contains the OpenAPI specification that serves as the source of truth for the application API contract.
+
+### `packages/api-types`
+
+Contains generated TypeScript types derived from the OpenAPI specification for use in the frontend application.
 
 ---
 
@@ -149,10 +224,11 @@ See the `docs/` folder for:
 
 Use clear, scoped branch names:
 
-```bash
+```text
 feature/web-login-page
 feature/api-auth-endpoint
 feature/robot-runner-job-execution
 test/api-auth-tests
 test/ui-login-flow
 bugfix/api-token-refresh
+```
