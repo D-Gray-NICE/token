@@ -35,12 +35,6 @@ token/
     docker/           # Docker configurations
     ci/               # Continuous Integration scripts/configs
 
-  docs/               # Documentation
-
-  .github/
-    workflows/        # GitHub Actions workflows
-
-  CODEOWNERS
   README.md
 ```
 
