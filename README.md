@@ -127,8 +127,6 @@ See the `docs/` folder for:
 
 ## 🤝 Contributing
 
-This is a corporate monorepo. Do not fork the repository for normal development.
-
 ### Development Workflow
 
 1. Clone the repository.
