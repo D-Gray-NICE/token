@@ -102,6 +102,8 @@ robot tests/e2e
 
 ## 📦 Shared Packages
 
+See the `packages/` folder for:
+
 - **api-contracts:** API contract definitions via OpenAPI schemas used to generate frontend TypeScript types and backend Go models
 - **shared-utils:** Utility functions shared across frontend and backend
 - **test-utils:** Helpers for writing tests
@@ -109,6 +111,8 @@ robot tests/e2e
 ---
 
 ## 🛠 Infrastructure
+
+See the `infra/` folder for:
 
 - Docker for containerization
 - CI/CD via GitHub Actions
