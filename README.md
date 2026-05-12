@@ -102,7 +102,7 @@ robot tests/e2e
 
 ## 📦 Shared Packages
 
-- **api-contracts:** API contract definitions, such as OpenAPI schemas, used to generate frontend TypeScript types and backend Go models
+- **api-contracts:** API contract definitions via OpenAPI schemas used to generate frontend TypeScript types and backend Go models
 - **shared-utils:** Utility functions shared across frontend and backend
 - **test-utils:** Helpers for writing tests
 
