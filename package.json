@@ -10,9 +10,9 @@
     "generate:api-types": "openapi-to-zod-schema ./packages/api-contract/openapi.yaml -o ./packages/api-types/src/auth.schemas.ts"
   },
   "devDependencies": {
-    "openapi-to-zod-schema": "^3.24.6"
+    "openapi-to-zod-schema": "^1.3.1"
   },
   "dependencies": {
-    "zod": "^4.1.5"
+    "zod": "^3.23.8"
   }
 }
