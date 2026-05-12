@@ -1,0 +1,18 @@
+{
+  "name": "nice-token",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "generate:api-types": "openapi-to-zod-schema ./packages/api-contract/openapi.yaml -o ./packages/api-types/src/auth.schemas.ts"
+  },
+  "devDependencies": {
+    "openapi-to-zod-schema": "^3.24.6"
+  },
+  "dependencies": {
+    "zod": "^4.1.5"
+  }
+}
