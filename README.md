@@ -154,6 +154,7 @@ See the `docs/` folder for:
 Use clear, scoped branch names:
 
 ```bash
+setup/create-next-app
 feature/web-login-page
 feature/api-auth-endpoint
 feature/robot-runner-job-execution
