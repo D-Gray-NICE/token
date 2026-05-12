@@ -24,3 +24,32 @@ async function parseResponse(response: Response) {
 
   return response.text();
 }
+
+export async function apiClient<T>(
+  endpoint: string,
+  options: ApiClientOptions = {},
+): Promise<T> {
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    ...options,
+    headers: {
+      "Content-type": "application/json",
+      ...options.headers,
+    },
+  });
+
+  const data = await parseResponse(response);
+
+  if (!response.ok) {
+    const message =
+      typeof data === "object" &&
+      data !== null &&
+      "message" in data &&
+      typeof data.message === "string"
+        ? data.message
+        : "Request failed.";
+
+    throw new ApiError(message, response.status, data);
+  }
+
+  return data as T;
+}
