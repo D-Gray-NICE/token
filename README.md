@@ -130,7 +130,7 @@ See the `docs/` folder for:
 ### Development Workflow
 
 1. Clone the repository.
-2. Create a short-lived feature branch from `main`.
+2. Create a short-lived branch from `main`.
 3. Make your changes in the appropriate workspace:
    - `apps/web` for frontend work
    - `apps/api` for backend API work
