@@ -52,9 +52,9 @@ token/
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/nice-token.git
+git clone https://github.com/D-Gray-NICE/token.git
 
-cd nice-token
+cd token
 
 # Install frontend dependencies
 cd apps/web
