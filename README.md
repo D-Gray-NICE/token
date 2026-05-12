@@ -173,17 +173,17 @@ robot tests/e2e
 
 ## 📦 Packages
 
-### `packages/api-contract`
+See the `packages/` folder for:
 
-Contains the OpenAPI specification that serves as the source of truth for the application API contract.
-
-### `packages/api-types`
-
-Contains generated TypeScript types derived from the OpenAPI specification for use in the frontend application.
+- **api-contracts:** API contract definitions via OpenAPI schemas used to generate frontend TypeScript types and backend Go models
+- **shared-utils:** Utility functions shared across frontend and backend
+- **test-utils:** Helpers for writing tests
 
 ---
 
 ## 🛠 Infrastructure
+
+See the `infra/` folder for:
 
 - Docker for containerization
 - CI/CD via GitHub Actions
@@ -224,7 +224,8 @@ See the `docs/` folder for:
 
 Use clear, scoped branch names:
 
-```text
+```bash
+setup/create-next-app
 feature/web-login-page
 feature/api-auth-endpoint
 feature/robot-runner-job-execution
