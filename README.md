@@ -52,9 +52,9 @@ token/
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/nice-token.git
+git clone https://github.com/D-Gray-NICE/token.git
 
-cd nice-token
+cd token
 
 # Install frontend dependencies
 cd apps/web
@@ -127,7 +127,32 @@ See the `docs/` folder for:
 
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Open a Pull Request
+### Development Workflow
+
+1. Clone the repository.
+2. Create a short-lived feature branch from `main`.
+3. Make your changes in the appropriate workspace:
+   - `apps/web` for frontend work
+   - `apps/api` for backend API work
+   - `apps/robot-runner` for product automation runner work
+   - `tests/api` for backend API test automation
+   - `tests/ui` for frontend UI test automation
+   - `tests/e2e` for full application workflow tests
+4. Run the relevant local checks.
+5. Commit your changes.
+6. Push your branch to GitHub.
+7. Open a Pull Request into `main`.
+8. Wait for CI to pass and required review approval.
+9. Merge only after approval.
+
+### Branch Naming
+
+Use clear, scoped branch names:
+
+```bash
+feature/web-login-page
+feature/api-auth-endpoint
+feature/robot-runner-job-execution
+test/api-auth-tests
+test/ui-login-flow
+bugfix/api-token-refresh
