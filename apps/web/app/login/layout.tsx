@@ -1,4 +1,3 @@
-import "../globals.css";
 import type { Metadata } from "next";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -13,7 +12,7 @@ export default function LoginPageLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <main className="flex flex-col h-screen w-full p-4">
+    <main className="flex h-screen w-full flex-col p-4">
       {children}
       <Toaster />
     </main>

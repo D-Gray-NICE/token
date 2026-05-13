@@ -25,7 +25,7 @@ const firaSans = localFont({
       style: "normal",
     },
   ],
-  variable: "--font-sans",
+  variable: "--font-fira-sans",
   display: "swap",
 });
 
@@ -42,13 +42,13 @@ const ibmPlexMono = localFont({
       style: "normal",
     },
   ],
-  variable: "--font-mono",
+  variable: "--font-ibm-plex-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "NICE Token",
-  description: "A server enviromnment health monitoring and automation tool",
+  description: "A server environment health monitoring and automation tool",
 };
 
 export default function RootLayout({
