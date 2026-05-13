@@ -16,7 +16,9 @@ export default function Button({
 
   const variants = {
     default: "bg-brand text-white hover:bg-brand-hover",
-    secondary: "bg",
+    secondary:
+      "border border-button-secondary-hover bg-button-secondary text-black/80 hover:bg-button-secondary-hover hover:text-black/90",
+    warning: "bg-red-500",
   };
 
   return (
