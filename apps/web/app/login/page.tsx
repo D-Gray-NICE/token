@@ -5,7 +5,7 @@ export default function LoginPage() {
   return (
     <div>
       <Logo lightMode={true} className="justify-start" />
-      <Button variant="secondary">Submit</Button>
+      <Button>Submit</Button>
     </div>
   );
 }
