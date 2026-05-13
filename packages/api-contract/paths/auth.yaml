@@ -2,7 +2,7 @@ login:
   post:
     tags:
       - Auth
-    summary: Login AuthUser
+    summary: Login user
     operationId: loginUser
     requestBody:
       required: true
@@ -12,13 +12,13 @@ login:
             $ref: "../schemas/auth.yaml#/LoginRequest"
     responses:
       "200":
-        description: Login successful.
+        description: Login successful
         content:
           application/json:
             schema:
               $ref: "../schemas/auth.yaml#/AuthUser"
       "401":
-        description: Invalid credentials.
+        description: Invalid credentials
         content:
           application/json:
             schema:

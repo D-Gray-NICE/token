@@ -1,7 +1,7 @@
 module.exports = {
   apiTypes: {
     input: {
-      target: "./packages/api-contract/openapi.yaml",
+      target: "./packages/api-contract/dist/openapi.bundle.yaml",
     },
     output: {
       client: "zod",
