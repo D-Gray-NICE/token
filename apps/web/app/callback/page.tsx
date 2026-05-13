@@ -1,5 +1,3 @@
-// app/callback/page.tsx
-
 export default function CallbackPage() {
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-6 text-white">
