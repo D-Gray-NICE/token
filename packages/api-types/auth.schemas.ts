@@ -11,3 +11,6 @@ export const loginUserResponse = zod.object({
   role: zod.string(),
   username: zod.string(),
 });
+
+export type LoginUserBody = zod.infer<typeof loginUserBody>;
+export type LoginUserResponse = zod.infer<typeof loginUserResponse>;
