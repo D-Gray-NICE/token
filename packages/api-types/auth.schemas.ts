@@ -1,8 +1,8 @@
 import * as zod from "zod";
 
 export const loginUserBody = zod.object({
-  username: zod.string(),
-  password: zod.string(),
+  username: zod.string().min(1, "Username is required."),
+  password: zod.string().min(1, "Password is required."),
 });
 
 export const loginUserResponse = zod.object({
