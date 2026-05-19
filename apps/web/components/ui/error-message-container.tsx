@@ -10,11 +10,11 @@ export default function ErrorMessageContainer<T extends FieldValues>({
   const errorEntries = Object.entries(errors);
 
   return (
-    <section>
+    <section className="border-2 border-red-400 bg-red-100 text-red-700 p-3 rounded-md">
       {errorEntries.map(([field, error]) => {
         if (!error || !("message" in error)) return null;
 
-        return <p key={field}>{String(error.message)}</p>;
+        return <p key={field}>• {String(error.message)}</p>;
       })}
     </section>
   );
