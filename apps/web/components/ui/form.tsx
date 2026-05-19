@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils/cn";
 import { FieldValues, SubmitHandler, UseFormReturn } from "react-hook-form";
+import ErrorMessageContainer from "./error-message-container";
 
 type FormProps<T extends FieldValues> = {
   form: UseFormReturn<T>;
@@ -15,8 +16,15 @@ export default function Form<T extends FieldValues>({
   className,
 }: FormProps<T>) {
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className={cn("", className)}>
-      {children}
-    </form>
+    <>
+      <ErrorMessageContainer errors={form.formState.errors} />
+
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className={cn("", className)}
+      >
+        {children}
+      </form>
+    </>
   );
 }
