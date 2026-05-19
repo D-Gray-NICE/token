@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils/cn";
+import { ButtonHTMLAttributes } from "react";
 
-type ButtonProps = {
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   children: React.ReactNode;
   variant?:
     | "default"
@@ -18,6 +19,7 @@ export default function Button({
   children,
   variant = "default",
   className,
+  ...props
 }: ButtonProps) {
   const baseStyles =
     "inline-flex items-center justify-center rounded-sm px-3 py-2 whitespace-nowrap shrink-0 duration-100";
@@ -35,7 +37,7 @@ export default function Button({
   };
 
   return (
-    <button className={cn(baseStyles, variants[variant], className)}>
+    <button className={cn(baseStyles, variants[variant], className)} {...props}>
       {children}
     </button>
   );

@@ -6,7 +6,7 @@ type FormProps<T extends FieldValues> = {
   form: UseFormReturn<T>;
   onSubmit: SubmitHandler<T>;
   children: React.ReactNode;
-  className: string;
+  className?: string;
 };
 
 export default function Form<T extends FieldValues>({
