@@ -30,23 +30,24 @@ export default function LoginForm() {
   }
 
   return (
-    <Form form={form} onSubmit={onSubmit}>
-      <InputOrTextarea
-        label="Username:"
-        placeholder="Enter your username..."
-        error={!!errors.username}
-        {...register("username")}
-      />
+    <div className="flex justify-center items-center h-full w-full">
+      <Form form={form} onSubmit={onSubmit}>
+        <InputOrTextarea
+          label="Username:"
+          placeholder="Enter your username..."
+          error={!!errors.username}
+          {...register("username")}
+        />
 
-      <InputOrTextarea
-        label="Password:"
-        placeholder="Enter your password..."
-        type="password"
-        error={!!errors.password}
-        {...register("password")}
-      />
+        <InputOrTextarea
+          label="Password:"
+          placeholder="Enter your password..."
+          type="password"
+          error={!!errors.password}
+          {...register("password")}
+        />
 
-      {/* <Controller
+        {/* <Controller
           name="auth_method"
           control={control}
           render={({ field }) => (
@@ -67,17 +68,18 @@ export default function LoginForm() {
           )}
         /> */}
 
-      <Divider />
+        <Divider />
 
-      <Button type="submit" disabled={isSubmitting} className="mt-5">
-        {isSubmitting ? "Logging in..." : "Login"}
-      </Button>
+        <Button type="submit" disabled={isSubmitting} className="mt-5">
+          {isSubmitting ? "Logging in..." : "Login"}
+        </Button>
 
-      <p className="text-xs text-black/60 mt-2">
-        *NICE Token is linked to your active directory or your local account
-        credentials. Contact your NICE System Administrator if you do not have
-        active directory or local access.
-      </p>
-    </Form>
+        <p className="text-xs text-black/60 mt-2">
+          *NICE Token is linked to your active directory or your local account
+          credentials. Contact your NICE System Administrator if you do not have
+          active directory or local access.
+        </p>
+      </Form>
+    </div>
   );
 }
