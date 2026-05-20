@@ -10,6 +10,8 @@ import {
   loginUserBody,
   type LoginUserBody,
 } from "../../../../packages/api-types/auth.schemas";
+import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
+import { Label } from "../ui/label";
 
 export default function LoginForm() {
   const form = useForm<LoginUserBody>({
@@ -22,6 +24,7 @@ export default function LoginForm() {
 
   const {
     register,
+    control,
     formState: { isSubmitting, errors },
   } = form;
 
@@ -47,7 +50,7 @@ export default function LoginForm() {
           {...register("password")}
         />
 
-        {/* <Controller
+        <Controller
           name="auth_method"
           control={control}
           render={({ field }) => (
@@ -66,7 +69,7 @@ export default function LoginForm() {
               </div>
             </RadioGroup>
           )}
-        /> */}
+        />
 
         <Divider />
 

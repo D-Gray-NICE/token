@@ -15,7 +15,7 @@ type TextareaProps = CommonProps &
   React.TextareaHTMLAttributes<HTMLTextAreaElement>;
 
 const baseStyles =
-  "border border-slate-200 bg-white rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-400";
+  "border border-slate-200 bg-white rounded-sm p-2 focus:outline-none focus:ring-2 focus:ring-blue-400";
 
 const InputOrTextarea = forwardRef<
   HTMLInputElement | HTMLTextAreaElement,
