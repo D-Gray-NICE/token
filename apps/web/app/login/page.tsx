@@ -5,7 +5,7 @@ import Footer from "@/components/ui/footer";
 export default function LoginPage() {
   return (
     <>
-      <Logo lightMode={true} className="justify-start" />
+      <Logo lightMode={true} className="w-full justify-start" />
       <LoginForm />
       <Footer />
     </>

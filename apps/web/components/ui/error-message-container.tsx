@@ -13,7 +13,7 @@ export default function ErrorMessageContainer<T extends FieldValues>({
   if (errorEntries.length === 0) return null;
 
   return (
-    <section className="border-2 border-red-400 bg-red-100 text-red-700 p-3 rounded-md">
+    <section className="border-2 border-red-400 bg-red-100 text-red-700 w-full p-3 rounded-md">
       <H1>Errors:</H1>
 
       {errorEntries.map(([field, error]) => {

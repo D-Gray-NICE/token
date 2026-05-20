@@ -30,7 +30,7 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="flex justify-center items-center h-full w-full">
+    <div className="flex flex-col justify-center items-center h-full w-96">
       <Form form={form} onSubmit={onSubmit}>
         <InputOrTextarea
           label="Username:"
@@ -70,7 +70,7 @@ export default function LoginForm() {
 
         <Divider />
 
-        <Button type="submit" disabled={isSubmitting} className="mt-5">
+        <Button type="submit" disabled={isSubmitting} className="w-full mt-5">
           {isSubmitting ? "Logging in..." : "Login"}
         </Button>
 

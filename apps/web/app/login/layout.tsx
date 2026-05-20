@@ -12,7 +12,7 @@ export default function LoginPageLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <main className="flex h-screen w-full flex-col p-4">
+    <main className="flex items-center h-screen w-full flex-col p-4">
       {children}
       <Toaster />
     </main>
