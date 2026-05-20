@@ -2,7 +2,6 @@
 
 import Button from "../ui/button";
 import { Controller, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import Form from "../ui/form";
 import Divider from "../ui/divider";
 import InputOrTextarea from "../ui/input-or-textarea";
@@ -12,6 +11,7 @@ import {
 } from "../../../../packages/api-types/auth.schemas";
 import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
 import { Label } from "../ui/label";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 export default function LoginForm() {
   const form = useForm<LoginUserBody>({
@@ -19,6 +19,7 @@ export default function LoginForm() {
     defaultValues: {
       username: "",
       password: "",
+      auth_method: "local",
     },
   });
 
@@ -60,12 +61,13 @@ export default function LoginForm() {
               className="flex items-center gap-6 w-fit pt-3"
             >
               <div className="flex items-center gap-3">
-                <RadioGroupItem value="ldap" id="r1" />
-                <Label htmlFor="r1">Active Directory</Label>
-              </div>
-              <div className="flex items-center gap-3">
                 <RadioGroupItem value="local" id="r2" />
                 <Label htmlFor="r2">Local Account</Label>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <RadioGroupItem value="ldap" id="r1" />
+                <Label htmlFor="r1">Active Directory</Label>
               </div>
             </RadioGroup>
           )}
