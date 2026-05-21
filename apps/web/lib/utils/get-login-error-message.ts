@@ -1,4 +1,4 @@
-import { ApiError } from "../api/client";
+import { ApiError } from "../api/api-client";
 
 export function getLoginErrorMessage(error: unknown) {
   if (error instanceof ApiError) {

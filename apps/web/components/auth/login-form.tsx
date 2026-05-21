@@ -41,8 +41,6 @@ export default function LoginForm() {
   async function onSubmit(data: LoginUserBody) {
     const loginPromise = login(data);
 
-    await sleep(2);
-
     toast.promise(loginPromise, {
       loading: "Logging in...",
       success: (user) => `${user.username} logged in successfully!`,
@@ -50,8 +48,6 @@ export default function LoginForm() {
     });
 
     await loginPromise;
-
-    await sleep(2);
 
     router.push("/dashboard");
   }

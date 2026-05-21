@@ -4,7 +4,7 @@ import {
   loginUserResponse,
   LoginUserResponse,
 } from "../../../../../packages/api-types/auth.schemas";
-import { apiClient } from "../client";
+import { apiClient } from "../api-client";
 
 export async function loginUser(
   body: LoginUserBody,
