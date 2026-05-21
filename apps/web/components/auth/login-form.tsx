@@ -34,57 +34,59 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="flex flex-col justify-center items-center h-full w-96">
-      <Form form={form} onSubmit={onSubmit}>
-        <InputOrTextarea
-          label="Username:"
-          placeholder="Enter your username..."
-          error={!!errors.username}
-          {...register("username")}
-        />
+    <div className="flex h-full w-full items-center justify-center px-4">
+      <div className="w-full max-w-96">
+        <Form form={form} onSubmit={onSubmit}>
+          <InputOrTextarea
+            label="Username:"
+            placeholder="Enter your username..."
+            error={!!errors.username}
+            {...register("username")}
+          />
 
-        <InputOrTextarea
-          label="Password:"
-          placeholder="Enter your password..."
-          type="password"
-          error={!!errors.password}
-          {...register("password")}
-        />
+          <InputOrTextarea
+            label="Password:"
+            placeholder="Enter your password..."
+            type="password"
+            error={!!errors.password}
+            {...register("password")}
+          />
 
-        <Controller
-          name="auth_method"
-          control={control}
-          render={({ field }) => (
-            <RadioGroup
-              value={field.value}
-              onValueChange={field.onChange}
-              className="flex items-center gap-6 w-fit pt-3"
-            >
-              <div className="flex items-center gap-3">
-                <RadioGroupItem value="local" id="r2" />
-                <Label htmlFor="r2">Local Account</Label>
-              </div>
+          <Controller
+            name="auth_method"
+            control={control}
+            render={({ field }) => (
+              <RadioGroup
+                value={field.value}
+                onValueChange={field.onChange}
+                className="flex w-full flex-col gap-3 pt-3 sm:flex-row sm:items-center sm:gap-6"
+              >
+                <div className="flex items-center gap-3">
+                  <RadioGroupItem value="local" id="r2" />
+                  <Label htmlFor="r2">Local Account</Label>
+                </div>
 
-              <div className="flex items-center gap-3">
-                <RadioGroupItem value="ldap" id="r1" />
-                <Label htmlFor="r1">Active Directory</Label>
-              </div>
-            </RadioGroup>
-          )}
-        />
+                <div className="flex items-center gap-3">
+                  <RadioGroupItem value="ldap" id="r1" />
+                  <Label htmlFor="r1">Active Directory</Label>
+                </div>
+              </RadioGroup>
+            )}
+          />
 
-        <Divider />
+          <Divider />
 
-        <Button type="submit" disabled={isSubmitting} className="w-full mt-5">
-          {isSubmitting ? "Logging in..." : "Login"}
-        </Button>
+          <Button type="submit" disabled={isSubmitting} className="mt-5 w-full">
+            {isSubmitting ? "Logging in..." : "Login"}
+          </Button>
 
-        <p className="text-xs text-black/60 mt-2">
-          *NICE Token is linked to your active directory or your local account
-          credentials. Contact your NICE System Administrator if you do not have
-          active directory or local access.
-        </p>
-      </Form>
+          <p className="mt-2 text-xs text-black/60">
+            *NICE Token is linked to your active directory or your local account
+            credentials. Contact your NICE System Administrator if you do not
+            have active directory or local access.
+          </p>
+        </Form>
+      </div>
     </div>
   );
 }
