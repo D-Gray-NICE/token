@@ -1,0 +1,64 @@
+import { create } from "zustand";
+import { LoginUserBody } from "../../../packages/api-types/auth.schemas";
+import { loginUser } from "@/lib/api/auth/login-user";
+
+type AuthState = {
+  accessToken: string | null;
+  refreshToken: string | null;
+  username: string | null;
+  role: string | null;
+  isAuthenticated: boolean;
+  isLoading: boolean;
+  error: string | null;
+  login: (body: LoginUserBody) => Promise<void>;
+  logout: () => void;
+  clearError: () => void;
+};
+
+export const useAuthStore = create<AuthState>((set) => ({
+  accessToken: null,
+  refreshToken: null,
+  username: null,
+  role: null,
+  isAuthenticated: false,
+  isLoading: false,
+  error: null,
+
+  login: async (body) => {
+    set({ isLoading: true, error: null });
+
+    try {
+      const user = await loginUser(body);
+
+      set({
+        accessToken: user.access_token,
+        refreshToken: user.refresh_token,
+        username: user.username,
+        role: user.role,
+        isAuthenticated: true,
+        isLoading: false,
+      });
+    } catch (error) {
+      set({
+        error: error instanceof Error ? error.message : "Login failed.",
+        isLoading: false,
+        isAuthenticated: false,
+      });
+    }
+  },
+
+  logout: () => {
+    set({
+      accessToken: null,
+      refreshToken: null,
+      username: null,
+      role: null,
+      isAuthenticated: false,
+      error: null,
+    });
+  },
+
+  clearError: () => {
+    set({ error: null });
+  },
+}));
