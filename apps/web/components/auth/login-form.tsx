@@ -12,9 +12,11 @@ import {
 import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
 import { Label } from "../ui/label";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { loginUser } from "@/lib/api/auth/login-user";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/stores/auth-store";
+import { toast } from "sonner";
+import { getLoginErrorMessage } from "@/lib/utils/get-login-error-message";
+import { error } from "console";
 
 export default function LoginForm() {
   const form = useForm<LoginUserBody>({
@@ -36,8 +38,17 @@ export default function LoginForm() {
   const login = useAuthStore((state) => state.login);
 
   async function onSubmit(data: LoginUserBody) {
-    try {
-    } catch (error) {}
+    const loginPromise = login(data);
+
+    toast.promise(loginPromise, {
+      loading: "Logging in...",
+      success: (user) => `${user.username} logged in successfully!`,
+      error: (error) => getLoginErrorMessage(error),
+    });
+
+    await loginPromise;
+
+    router.push("/dashboard");
   }
 
   return (
@@ -64,18 +75,21 @@ export default function LoginForm() {
             control={control}
             render={({ field }) => (
               <RadioGroup
+                name={field.name}
                 value={field.value}
-                onValueChange={field.onChange}
+                onValueChange={(value) => {
+                  field.onChange(value as LoginUserBody["auth_method"]);
+                }}
                 className="flex w-full flex-col gap-3 pt-3 sm:flex-row sm:items-center sm:gap-6"
               >
                 <div className="flex items-center gap-3">
-                  <RadioGroupItem value="local" id="r2" />
-                  <Label htmlFor="r2">Local Account</Label>
+                  <RadioGroupItem value="local" id="auth-local" />
+                  <Label htmlFor="auth-local">Local Account</Label>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <RadioGroupItem value="ldap" id="r1" />
-                  <Label htmlFor="r1">Active Directory</Label>
+                  <RadioGroupItem value="ldap" id="auth-ldap" />
+                  <Label htmlFor="auth-ldap">Active Directory</Label>
                 </div>
               </RadioGroup>
             )}

@@ -14,7 +14,6 @@ export default function LoginPageLayout({
   return (
     <main className="flex items-center h-screen w-full flex-col p-4">
       {children}
-      <Toaster />
     </main>
   );
 }

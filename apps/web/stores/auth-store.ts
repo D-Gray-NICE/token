@@ -1,5 +1,8 @@
 import { create } from "zustand";
-import { LoginUserBody } from "../../../packages/api-types/auth.schemas";
+import {
+  LoginUserBody,
+  LoginUserResponse,
+} from "../../../packages/api-types/auth.schemas";
 import { loginUser } from "@/lib/api/auth/login-user";
 
 type AuthState = {
@@ -10,7 +13,7 @@ type AuthState = {
   isAuthenticated: boolean;
   isLoading: boolean;
   error: string | null;
-  login: (body: LoginUserBody) => Promise<void>;
+  login: (body: LoginUserBody) => Promise<LoginUserResponse>;
   logout: () => void;
   clearError: () => void;
 };
@@ -38,6 +41,8 @@ export const useAuthStore = create<AuthState>((set) => ({
         isAuthenticated: true,
         isLoading: false,
       });
+
+      return user;
     } catch (error) {
       set({
         error: error instanceof Error ? error.message : "Login failed.",
