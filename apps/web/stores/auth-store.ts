@@ -44,6 +44,8 @@ export const useAuthStore = create<AuthState>((set) => ({
         isLoading: false,
         isAuthenticated: false,
       });
+
+      throw error;
     }
   },
 

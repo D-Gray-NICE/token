@@ -13,6 +13,8 @@ import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
 import { Label } from "../ui/label";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginUser } from "@/lib/api/auth/login-user";
+import { useRouter } from "next/router";
+import { useAuthStore } from "@/stores/auth-store";
 
 export default function LoginForm() {
   const form = useForm<LoginUserBody>({
@@ -30,10 +32,12 @@ export default function LoginForm() {
     formState: { isSubmitting, errors },
   } = form;
 
+  const router = useRouter();
+  const login = useAuthStore((state) => state.login);
+
   async function onSubmit(data: LoginUserBody) {
-    console.log("Form submitted!", data);
-    const res = await loginUser(data);
-    console.log("Server response:", res);
+    try {
+    } catch (error) {}
   }
 
   return (

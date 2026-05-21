@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { Toaster } from "sonner";
 
 const firaSans = localFont({
   src: [
@@ -61,7 +62,11 @@ export default function RootLayout({
       lang="en"
       className={`${firaSans.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+
+        <Toaster position="top-right" richColors closeButton />
+      </body>
     </html>
   );
 }
