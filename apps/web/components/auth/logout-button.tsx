@@ -1,9 +1,12 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+// components
 import Button from "../ui/button";
-import { useAuthStore } from "@/stores/auth-store";
+
+// functions
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
+import { useAuthStore } from "@/stores/auth-store";
 
 export default function LogoutButton() {
   const router = useRouter();

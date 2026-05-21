@@ -1,23 +1,26 @@
 "use client";
 
+// components
 import Button from "../ui/button";
-import { Controller, useForm } from "react-hook-form";
 import Form from "../ui/form";
 import Divider from "../ui/divider";
 import InputOrTextarea from "../ui/input-or-textarea";
+import { Label } from "../ui/label";
+import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
+
+// types
 import {
   loginUserBody,
   type LoginUserBody,
 } from "../../../../packages/api-types/auth.schemas";
-import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
-import { Label } from "../ui/label";
+
+// functions
+import { Controller, useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/stores/auth-store";
-import { toast } from "sonner";
 import { getLoginErrorMessage } from "@/lib/utils/get-login-error-message";
-import { error } from "console";
-import { sleep } from "@/lib/utils/sleep";
 
 export default function LoginForm() {
   const form = useForm<LoginUserBody>({
