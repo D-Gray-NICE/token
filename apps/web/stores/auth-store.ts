@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
 import {
   LoginUserBody,
   LoginUserResponse,
@@ -18,54 +19,69 @@ type AuthState = {
   clearError: () => void;
 };
 
-export const useAuthStore = create<AuthState>((set) => ({
-  accessToken: null,
-  refreshToken: null,
-  username: null,
-  role: null,
-  isAuthenticated: false,
-  isLoading: false,
-  error: null,
-
-  login: async (body) => {
-    set({ isLoading: true, error: null });
-
-    try {
-      const user = await loginUser(body);
-
-      set({
-        accessToken: user.access_token,
-        refreshToken: user.refresh_token,
-        username: user.username,
-        role: user.role,
-        isAuthenticated: true,
-        isLoading: false,
-      });
-
-      return user;
-    } catch (error) {
-      set({
-        error: error instanceof Error ? error.message : "Login failed.",
-        isLoading: false,
-        isAuthenticated: false,
-      });
-
-      throw error;
-    }
-  },
-
-  logout: () => {
-    set({
+export const useAuthStore = create<AuthState>()(
+  persist(
+    (set) => ({
       accessToken: null,
       refreshToken: null,
       username: null,
       role: null,
       isAuthenticated: false,
+      isLoading: false,
       error: null,
-    });
-  },
 
-  clearError: () => {
-    set({ error: null });
-  },
-}));
+      login: async (body) => {
+        set({ isLoading: true, error: null });
+
+        try {
+          const user = await loginUser(body);
+
+          set({
+            accessToken: user.access_token,
+            refreshToken: user.refresh_token,
+            username: user.username,
+            role: user.role,
+            isAuthenticated: true,
+            isLoading: false,
+          });
+
+          return user;
+        } catch (error) {
+          set({
+            error: error instanceof Error ? error.message : "Login failed.",
+            isLoading: false,
+            isAuthenticated: false,
+          });
+
+          throw error;
+        }
+      },
+
+      logout: () => {
+        set({
+          accessToken: null,
+          refreshToken: null,
+          username: null,
+          role: null,
+          isAuthenticated: false,
+          error: null,
+        });
+      },
+
+      clearError: () => {
+        set({ error: null });
+      },
+    }),
+    {
+      name: "auth-storage",
+      storage: createJSONStorage(() => sessionStorage),
+      partialize: (state) => ({
+        accessToken: state.accessToken,
+        refreshToken: state.refreshToken,
+        username: state.username,
+        role: state.role,
+        isAuthenticated: state.isAuthenticated,
+      }),
+    },
+  ),
+);
