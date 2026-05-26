@@ -10,6 +10,7 @@ type AuthGuardProps = {
 
 export default function AuthGuard({ children }: AuthGuardProps) {
   const router = useRouter();
+
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const isHydrated = useAuthStore((state) => state.isHydrated);
 
@@ -21,9 +22,13 @@ export default function AuthGuard({ children }: AuthGuardProps) {
     }
   }, [isHydrated, isAuthenticated, router]);
 
-  if (!isHydrated) return null;
+  if (!isHydrated) {
+    return null;
+  }
 
-  if (!isAuthenticated) return null;
+  if (!isAuthenticated) {
+    return null;
+  }
 
-  return <>{children}</>;
+  return children;
 }
