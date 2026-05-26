@@ -1,3 +1,5 @@
+import { useAuthStore } from "@/stores/auth-store";
+
 export class ApiError extends Error {
   status: number;
   details?: unknown;
@@ -47,6 +49,10 @@ export async function apiClient<T>(
       typeof data.message === "string"
         ? data.message
         : "Request failed.";
+
+    if (response.status === 401) {
+      useAuthStore.getState().logout();
+    }
 
     throw new ApiError(message, response.status, data);
   }

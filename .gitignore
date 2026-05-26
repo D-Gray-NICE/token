@@ -1,0 +1,75 @@
+# dependencies
+node_modules/
+
+# package managers
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# env files
+.env
+.env.*
+!.env.example
+
+# logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# next.js
+.next/
+out/
+
+# react/vite
+dist/
+build/
+
+# coverage
+coverage/
+
+# turbo
+.turbo/
+
+# typescript
+*.tsbuildinfo
+
+# generated files
+packages/api-types/src/generated/
+
+# python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+
+# robot framework
+log.html
+report.html
+output.xml
+
+# docker
+.docker/
+
+# vscode
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# jetbrains
+.idea/
+
+# mac
+.DS_Store
+
+# windows
+Thumbs.db
+
+# misc
+tmp/
+temp/

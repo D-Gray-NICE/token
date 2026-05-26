@@ -1,0 +1,44 @@
+LoginRequest:
+  type: object
+  required:
+    - username
+    - password
+    - auth_method
+  properties:
+    username:
+      type: string
+      example: admin
+    password:
+      type: string
+      example: admin
+    auth_method:
+      type: string
+      enum:
+        - ldap
+        - local
+      example: ldap
+
+AuthUser:
+  type: object
+  required:
+    - access_token
+    - refresh_token
+    - role
+    - username
+  properties:
+    access_token:
+      type: string
+    refresh_token:
+      type: string
+    role:
+      type: string
+    username:
+      type: string
+
+AuthError:
+  type: object
+  required:
+    - message
+  properties:
+    message:
+      type: string
