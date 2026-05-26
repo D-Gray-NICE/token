@@ -5,6 +5,7 @@ import {
   LoginUserResponse,
 } from "../../../packages/api-types/auth.schemas";
 import { loginUser } from "@/lib/api/auth/login-user";
+import { refreshTokenRequest } from "@/lib/api/auth/refresh-token";
 
 type AuthState = {
   accessToken: string | null;
@@ -20,11 +21,12 @@ type AuthState = {
   logout: () => void;
   clearError: () => void;
   setHydrated: (state: boolean) => void;
+  refreshAccessToken: () => Promise<string | null>;
 };
 
 export const useAuthStore = create<AuthState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       accessToken: null,
       refreshToken: null,
       username: null,
@@ -78,6 +80,31 @@ export const useAuthStore = create<AuthState>()(
 
       setHydrated: (state) => {
         set({ isHydrated: state });
+      },
+
+      refreshAccessToken: async () => {
+        const refreshToken = get().refreshToken;
+
+        if (!refreshToken) {
+          get().logout();
+          return null;
+        }
+
+        try {
+          const response = await refreshTokenRequest({
+            refresh_token: refreshToken,
+          });
+
+          set({
+            accessToken: response.access_token,
+            isAuthenticated: true,
+          });
+
+          return response.access_token;
+        } catch {
+          get().logout();
+          return null;
+        }
       },
     }),
     {

@@ -1,5 +1,5 @@
 import { useAuthStore } from "@/stores/auth-store";
-import { apiClient } from "./api-client";
+import { apiClient, ApiError } from "./api-client";
 
 type AuthClientOptions = RequestInit;
 
@@ -13,11 +13,30 @@ export async function authApiClient<T>(
     throw new Error("No access token found.");
   }
 
-  return apiClient<T>(endpoint, {
-    ...options,
-    headers: {
-      ...options.headers,
-      Authorization: `Bearer ${token}`,
-    },
-  });
+  try {
+    return await apiClient<T>(endpoint, {
+      ...options,
+      headers: {
+        ...options.headers,
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  } catch (error) {
+    if (!(error instanceof ApiError) || error.status !== 401) {
+      throw error;
+    }
+
+    const newToken = await useAuthStore.getState().refreshAccessToken();
+
+    if (!newToken) {
+      throw error;
+    }
+    return await apiClient<T>(endpoint, {
+      ...options,
+      headers: {
+        ...options.headers,
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }
 }
