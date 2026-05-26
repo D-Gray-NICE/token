@@ -13,10 +13,13 @@ type AuthState = {
   role: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+  isHydrated: boolean;
   error: string | null;
+
   login: (body: LoginUserBody) => Promise<LoginUserResponse>;
   logout: () => void;
   clearError: () => void;
+  setHydrated: (state: boolean) => void;
 };
 
 export const useAuthStore = create<AuthState>()(
@@ -28,6 +31,7 @@ export const useAuthStore = create<AuthState>()(
       role: null,
       isAuthenticated: false,
       isLoading: false,
+      isHydrated: false,
       error: null,
 
       login: async (body) => {
@@ -71,10 +75,19 @@ export const useAuthStore = create<AuthState>()(
       clearError: () => {
         set({ error: null });
       },
+
+      setHydrated: (state) => {
+        set({ isHydrated: state });
+      },
     }),
     {
       name: "auth-storage",
       storage: createJSONStorage(() => sessionStorage),
+
+      onRehydrateStorage: () => (state) => {
+        state?.setHydrated(true);
+      },
+
       partialize: (state) => ({
         accessToken: state.accessToken,
         refreshToken: state.refreshToken,
