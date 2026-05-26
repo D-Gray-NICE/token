@@ -31,6 +31,7 @@ export async function authApiClient<T>(
     if (!newToken) {
       throw error;
     }
+
     return await apiClient<T>(endpoint, {
       ...options,
       headers: {
