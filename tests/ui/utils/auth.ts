@@ -22,3 +22,13 @@ export async function login(page: Page, method: AuthMethod) {
 
   await expect(page).not.toHaveURL(/\/login/);
 }
+
+export async function logout(page: Page) {
+  await page
+    .getByRole("button", {
+      name: /logout|log out|sign out/i,
+    })
+    .click();
+
+  await expect(page).toHaveURL(/\/login/);
+}
