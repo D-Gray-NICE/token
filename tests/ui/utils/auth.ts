@@ -1,0 +1,24 @@
+import { expect, Page } from "@playwright/test";
+import { testLdapUser, testLocalUser } from "../fixtures/users";
+
+type AuthMethod = "ldap" | "local";
+
+export async function login(page: Page, method: AuthMethod) {
+  const user = method === "ldap" ? testLdapUser : testLocalUser;
+
+  await page.goto("/login");
+
+  await page.locator('input[name="username"]').fill(user.username);
+
+  await page.locator('input[name="password"]').fill(user.password);
+
+  if (method === "ldap") {
+    await page.getByLabel("Active Directory").check();
+  } else {
+    await page.getByLabel("Local Account").check();
+  }
+
+  await page.getByRole("button", { name: "Login" }).click();
+
+  await expect(page).not.toHaveURL(/\/login/);
+}
