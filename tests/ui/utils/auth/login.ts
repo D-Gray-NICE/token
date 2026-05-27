@@ -1,5 +1,5 @@
 import { expect, Page } from "@playwright/test";
-import { testLdapUser, testLocalUser } from "../fixtures/users";
+import { testLdapUser, testLocalUser } from "../../fixtures/users";
 
 type AuthMethod = "ldap" | "local";
 
@@ -21,35 +21,6 @@ export async function login(page: Page, method: AuthMethod) {
   await page.getByRole("button", { name: "Login" }).click();
 
   await expect(page).not.toHaveURL(/\/login/);
-}
-
-export async function logout(page: Page) {
-  await page
-    .getByRole("button", {
-      name: /logout|log out|sign out/i,
-    })
-    .click();
-
-  await expect(page).toHaveURL(/\/login/);
-}
-
-export async function triggerFormValidation(page: Page) {
-  await page.goto("/login");
-
-  await page.getByRole("button", { name: "Login" }).click();
-
-  await expect(page.getByText("Username is required.")).toBeVisible();
-  await expect(page.getByText("Password is required.")).toBeVisible();
-
-  await page.locator('input[name="username"]').fill("test-user");
-
-  await expect(page.getByText("Username is required.")).not.toBeVisible();
-  await expect(page.getByText("Password is required.")).toBeVisible();
-
-  await page.locator('input[name="password"]').fill("test-password");
-
-  await expect(page.getByText("Username is required.")).not.toBeVisible();
-  await expect(page.getByText("Password is required.")).not.toBeVisible();
 }
 
 export async function failedLogin(page: Page, method: AuthMethod) {
