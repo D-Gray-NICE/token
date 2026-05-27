@@ -60,14 +60,14 @@ export default function LoginForm() {
       <div className="w-full max-w-96">
         <Form form={form} onSubmit={onSubmit}>
           <InputOrTextarea
-            label="Username:"
+            label="Username"
             placeholder="Enter your username..."
             error={!!errors.username}
             {...register("username")}
           />
 
           <InputOrTextarea
-            label="Password:"
+            label="Password"
             placeholder="Enter your password..."
             type="password"
             error={!!errors.password}

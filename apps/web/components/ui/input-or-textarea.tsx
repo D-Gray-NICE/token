@@ -25,7 +25,7 @@ const InputOrTextarea = forwardRef<
 
   return (
     <div className="flex w-full flex-col space-y-1 my-1">
-      {label && <label htmlFor={id}>{label}</label>}
+      {label && <label htmlFor={id}>{label}:</label>}
 
       {element === "textarea" ? (
         <textarea
