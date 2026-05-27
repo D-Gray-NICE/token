@@ -6,3 +6,9 @@ test("ldap login and logout flow", async ({ page }) => {
 
   await logout(page);
 });
+
+test("local login and logout flow", async ({ page }) => {
+  await login(page, "local");
+
+  await logout(page);
+});
