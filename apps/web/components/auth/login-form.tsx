@@ -42,6 +42,8 @@ export default function LoginForm() {
   const login = useAuthStore((state) => state.login);
 
   async function onSubmit(data: LoginUserBody) {
+    console.log("Input:", data);
+
     const loginPromise = login(data);
 
     toast.promise(loginPromise, {
@@ -60,14 +62,14 @@ export default function LoginForm() {
       <div className="w-full max-w-96">
         <Form form={form} onSubmit={onSubmit}>
           <InputOrTextarea
-            label="Username:"
+            label="Username"
             placeholder="Enter your username..."
             error={!!errors.username}
             {...register("username")}
           />
 
           <InputOrTextarea
-            label="Password:"
+            label="Password"
             placeholder="Enter your password..."
             type="password"
             error={!!errors.password}
