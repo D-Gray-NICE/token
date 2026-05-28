@@ -17,9 +17,13 @@ export default function Logo({ lightMode = false, className }: LogoProps) {
         }
         width={140}
         height={140}
-        alt="&copy;NICE Token logo"
+        alt="©NICE Token logo"
+        className="w-12 sm:w-16 md:w-20 lg:w-32 h-auto"
       />
-      <span className="text-[55px] font-thin leading-none ml-3">Token</span>
+
+      <span className="ml-2 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light leading-none">
+        Token
+      </span>
     </div>
   );
 }
