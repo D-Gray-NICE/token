@@ -1,28 +1,5 @@
-import { Repeat, Server, ShieldCheck, SquareTerminal } from "lucide-react";
 import NavLink from "./nav-link";
-
-const navLinks = [
-  {
-    path: "dashboard/assets",
-    name: "Asset Management",
-    Icon: Server,
-  },
-  {
-    path: "dashboard/powershell",
-    name: "Powershell Scripting",
-    Icon: SquareTerminal,
-  },
-  {
-    path: "dashboard/testing",
-    name: "Regression Testing",
-    Icon: ShieldCheck,
-  },
-  {
-    path: "dashboard/file-version",
-    name: "File Version Integrity",
-    Icon: Repeat,
-  },
-];
+import { navLinks } from "@/lib/constants/nav-links";
 
 export default function NavLinkList() {
   return (
