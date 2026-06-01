@@ -20,7 +20,7 @@ const navLinks = [
   {
     path: "dashboard/file-version",
     name: "File Version Integrity",
-    Icon: ShieldCheck,
+    Icon: Repeat,
   },
 ];
 
