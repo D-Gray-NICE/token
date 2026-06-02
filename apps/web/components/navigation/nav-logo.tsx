@@ -1,10 +1,11 @@
-import Link from "next/link";
-import Logo from "../branding/logo";
+import CollapseButton from "./collapse-button";
+import LogoLink from "./logo-link";
 
 export default function NavLogo() {
   return (
-    <Link href="/dashboard">
-      <Logo />
-    </Link>
+    <div className="group/nav flex justify-between items-center duration-200">
+      <LogoLink />
+      <CollapseButton />
+    </div>
   );
 }
