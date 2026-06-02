@@ -11,9 +11,9 @@ export default function CollapseButton() {
     <Button
       onClick={collapse}
       variant="icon"
-      className="hidden p-3 rounded-full hover:bg-white/15 group-hover/nav:block"
+      className="hidden rounded-full hover:bg-white/15 group-hover/nav:block p-1.5 md:p-2 xl:p-3"
     >
-      <ChevronLeft className="h-6 w-6" />
+      <ChevronLeft className="h-4 w-4 md:h-5 md:w-5 xl:h-6 xl:w-6" />
     </Button>
   );
 }
