@@ -14,7 +14,7 @@ export default function NavLink({ link }: { link: NavLink }) {
   return (
     <Link href={link.path}>
       {collapsed ? (
-        <li className="flex justify-center items-center hover:bg-white/15 rounded-md p-2">
+        <li className="flex justify-center items-center hover:bg-white/15 rounded-md p-2 duration-200">
           <link.Icon className="h-4 w-4 sm:h-6 sm:w-6 md:h-8 md:w-8 xl:h-9 xl:w-9" />
         </li>
       ) : (
