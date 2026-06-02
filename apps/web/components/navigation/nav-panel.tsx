@@ -12,7 +12,9 @@ export default function NavPanel() {
     <aside
       className={cn(
         "border-r min-h-screen bg-sidebar/95 text-sidebar-foreground p-3 shadow-[8px_0_16px_-4px_rgb(0_0_0_/_0.15)] duration-200",
-        collapsed ? "w-16" : "w-16 sm:w-20 md:w-72 lg:w-84 xl:w-[26rem]",
+        collapsed
+          ? "w-16 sm:w-22"
+          : "w-16 sm:w-20 md:w-72 lg:w-84 xl:w-[26rem]",
       )}
     >
       <NavLogo />
