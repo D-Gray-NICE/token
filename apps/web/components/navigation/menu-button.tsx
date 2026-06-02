@@ -11,7 +11,7 @@ export default function MenuButton() {
       variant="icon"
       className="flex justify-center items-center w-full hover:bg-white/15 rounded-full p-2"
     >
-      <Menu className="w-10 h-10" />
+      <Menu className="w-8 h-8" />
     </Button>
   );
 }

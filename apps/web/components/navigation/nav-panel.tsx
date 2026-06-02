@@ -14,7 +14,7 @@ export default function NavPanel() {
       className={cn(
         "border-r min-h-screen shrink-0 overflow-hidden bg-sidebar/95 text-sidebar-foreground p-3 shadow-[8px_0_16px_-4px_rgb(0_0_0_/_0.15)] transition-[width] duration-200",
         collapsed
-          ? "w-16 sm:w-22"
+          ? "w-16 sm:w-20"
           : "w-16 sm:w-20 md:w-72 lg:w-88 xl:w-[26rem]",
       )}
     >
