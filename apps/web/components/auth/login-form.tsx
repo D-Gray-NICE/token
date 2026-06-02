@@ -42,8 +42,6 @@ export default function LoginForm() {
   const login = useAuthStore((state) => state.login);
 
   async function onSubmit(data: LoginUserBody) {
-    console.log("Input:", data);
-
     const loginPromise = login(data);
 
     toast.promise(loginPromise, {
