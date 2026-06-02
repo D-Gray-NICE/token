@@ -6,16 +6,12 @@ import MenuButton from "./menu-button";
 export default function NavHeader() {
   const collapsed = useNavPanelStore((state) => state.collapsed);
 
-  return (
-    <div className="p-1">
-      {collapsed ? (
-        <MenuButton />
-      ) : (
-        <div className="group/nav flex justify-between items-center duration-200">
-          <LogoLink />
-          <CollapseButton />
-        </div>
-      )}
+  return collapsed ? (
+    <MenuButton />
+  ) : (
+    <div className="group/nav flex justify-between items-center duration-200">
+      <LogoLink />
+      <CollapseButton />
     </div>
   );
 }
