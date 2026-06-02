@@ -1,9 +1,10 @@
 "use client";
 
 import { cn } from "@/lib/utils/cn";
-import NavLinkList from "./nav-link-list";
-import NavLogo from "./nav-logo";
 import { useNavPanelStore } from "@/stores/nav-panel-store";
+
+import NavLinkList from "./nav-link-list";
+import NavHeader from "./nav-header";
 
 export default function NavPanel() {
   const collapsed = useNavPanelStore((state) => state.collapsed);
@@ -17,7 +18,7 @@ export default function NavPanel() {
           : "w-16 sm:w-20 md:w-72 lg:w-84 xl:w-[26rem]",
       )}
     >
-      <NavLogo />
+      <NavHeader />
       <NavLinkList />
     </aside>
   );
