@@ -1,4 +1,10 @@
-import { SquareTerminal, ShieldCheck, Repeat, Server } from "lucide-react";
+import {
+  SquareTerminal,
+  ShieldCheck,
+  Repeat,
+  Server,
+  FileCheck,
+} from "lucide-react";
 
 export const navLinks = [
   {
@@ -19,6 +25,6 @@ export const navLinks = [
   {
     path: "dashboard/file-version",
     name: "File Version Integrity",
-    Icon: Repeat,
+    Icon: FileCheck,
   },
 ];

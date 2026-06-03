@@ -7,9 +7,11 @@ export default function NavHeader() {
   const collapsed = useNavPanelStore((state) => state.collapsed);
 
   return collapsed ? (
-    <MenuButton />
+    <div className="flex justify-center">
+      <MenuButton />
+    </div>
   ) : (
-    <div className="group/nav flex justify-between items-center duration-200">
+    <div className="group/nav flex items-center justify-between duration-200">
       <LogoLink />
       <CollapseButton />
     </div>
