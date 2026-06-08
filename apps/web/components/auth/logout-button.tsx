@@ -7,6 +7,7 @@ import Button from "../ui/button";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/stores/auth-store";
+import { LogOut } from "lucide-react";
 
 export default function LogoutButton() {
   const router = useRouter();
@@ -19,8 +20,8 @@ export default function LogoutButton() {
   }
 
   return (
-    <Button variant="warning" onClick={handleLogout}>
-      Logout
+    <Button variant="icon" onClick={handleLogout}>
+      <LogOut className="h-6 w-6 hover:h-7 w-7 duration-200" />
     </Button>
   );
 }
