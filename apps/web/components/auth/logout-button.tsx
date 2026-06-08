@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/stores/auth-store";
 import { LogOut } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 
 export default function LogoutButton() {
   const router = useRouter();
@@ -20,8 +21,16 @@ export default function LogoutButton() {
   }
 
   return (
-    <Button variant="icon" onClick={handleLogout}>
-      <LogOut className="h-6 w-6 hover:h-7 w-7 duration-200" />
-    </Button>
+    <Tooltip delayDuration={500}>
+      <TooltipTrigger asChild>
+        <Button variant="icon" onClick={handleLogout}>
+          <LogOut className="h-6 w-6 hover:h-7 w-7 duration-200" />
+        </Button>
+      </TooltipTrigger>
+
+      <TooltipContent>
+        <p>Logout</p>
+      </TooltipContent>
+    </Tooltip>
   );
 }
