@@ -8,7 +8,7 @@ type LogoProps = {
 
 export default function Logo({ lightMode = false, className }: LogoProps) {
   return (
-    <div className={cn("flex items-center", className)}>
+    <div className={cn("flex items-center justify-center", className)}>
       <Image
         src={
           lightMode
@@ -17,9 +17,13 @@ export default function Logo({ lightMode = false, className }: LogoProps) {
         }
         width={140}
         height={140}
-        alt="&copy;NICE Token logo"
+        alt="©NICE Token logo"
+        className="w-8 sm:w-10 md:w-12 lg:w-24 xl:w-32 h-auto"
       />
-      <span className="text-[55px] font-thin leading-none ml-3">Token</span>
+
+      <span className="ml-2 text-lg sm:text-xl md:text-2xl lg:text-4xl xl:text-5xl font-light leading-none">
+        Token
+      </span>
     </div>
   );
 }
