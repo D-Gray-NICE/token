@@ -24,7 +24,7 @@ export default function UserInfoCard() {
         )}
       >
         <UserInfo />
-        <LogoutButton />
+        {!collapsed && <LogoutButton />}
       </div>
     </div>
   );

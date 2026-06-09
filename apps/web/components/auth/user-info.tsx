@@ -15,7 +15,7 @@ export default function UserInfo() {
   const role = useAuthStore((state) => state.role);
 
   return (
-    <div className="flex items-center space-x-5">
+    <div className="flex min-w-0 items-center space-x-3 sm:space-x-4 xl:space-x-5">
       {collapsed ? (
         <Tooltip>
           <TooltipTrigger asChild>
@@ -23,9 +23,9 @@ export default function UserInfo() {
               type="button"
               onClick={expand}
               aria-label="Expand navigation panel"
-              className="flex items-center justify-center cursor-pointer"
+              className="flex shrink-0 cursor-pointer items-center justify-center"
             >
-              <CircleUserRound className="h-8 w-8 duration-200" />
+              <CircleUserRound className="h-6 w-6 duration-200 sm:h-7 sm:w-7 xl:h-8 xl:w-8" />
             </button>
           </TooltipTrigger>
 
@@ -37,12 +37,18 @@ export default function UserInfo() {
           </TooltipContent>
         </Tooltip>
       ) : (
-        <CircleUserRound className="h-8 w-8 duration-200" />
+        <CircleUserRound className="h-6 w-6 shrink-0 duration-200 sm:h-7 sm:w-7 xl:h-8 xl:w-8" />
       )}
 
-      <div className={collapsed ? "opacity-0" : "opacity-100 delay-100"}>
-        <p className="text-xl">{username}</p>
-        <p className="text-sm text-white/45">{role}</p>
+      <div
+        className={
+          collapsed ? "min-w-0 opacity-0" : "min-w-0 opacity-100 delay-100"
+        }
+      >
+        <p className="truncate text-sm sm:text-base lg:text-lg xl:text-xl">
+          {username}
+        </p>
+        <p className="truncate text-xs text-white/45 sm:text-sm">{role}</p>
       </div>
     </div>
   );
