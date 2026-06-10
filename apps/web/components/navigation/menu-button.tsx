@@ -9,6 +9,7 @@ export default function MenuButton() {
     <Button
       onClick={expand}
       variant="icon"
+      aria-label="Open menu"
       className="flex justify-center items-center w-full hover:bg-white/15 rounded-full p-2"
     >
       <Menu className="w-8 h-8" />
