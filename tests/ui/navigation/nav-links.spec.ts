@@ -38,12 +38,10 @@ test("keeps the links but hides their labels when collapsed", async ({
   await collapseNavPanel(page);
 
   for (const link of navLinks) {
-    // The link (icon) stays in the panel...
     await expect(
       navPanel(page).getByRole("link", { name: link.name }),
     ).toHaveCount(1);
 
-    // ...but its text label is visually hidden.
     await expect(
       navPanel(page).getByText(link.name, { exact: true }),
     ).toBeHidden();
