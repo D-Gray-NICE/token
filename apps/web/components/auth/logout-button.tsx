@@ -27,7 +27,7 @@ export default function LogoutButton({ className }: LogoutButtonProps) {
   return (
     <Tooltip delayDuration={500}>
       <TooltipTrigger asChild>
-        <Button variant="icon" onClick={handleLogout}>
+        <Button variant="icon" aria-label="Logout" onClick={handleLogout}>
           <LogOut className="h-4 w-4 cursor-pointer duration-200 hover:scale-110 lg:h-5 lg:w-5 xl:h-6 xl:w-6" />
         </Button>
       </TooltipTrigger>
